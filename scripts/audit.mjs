@@ -1,9 +1,9 @@
 import {readFile,readdir,stat} from 'node:fs/promises';
-import {join} from 'node:path';
+import {join,sep} from 'node:path';
 import assert from 'node:assert/strict';
 import {projects} from '../src/data.mjs';
 const walk=async dir=>(await Promise.all((await readdir(dir,{withFileTypes:true})).map(e=>e.isDirectory()?walk(join(dir,e.name)):[join(dir,e.name)]))).flat();
-const files=await walk('dist');const sizes=await Promise.all(files.map(async p=>[p,(await stat(p)).size]));const total=sizes.reduce((sum,[,n])=>sum+n,0);const js=sizes.filter(([p])=>p.endsWith('.mjs')).reduce((sum,[,n])=>sum+n,0);const css=sizes.filter(([p])=>p.endsWith('.css')).reduce((sum,[,n])=>sum+n,0);assert.ok(total<1500000,'Build size budget exceeded');assert.ok(js<100000,'JS budget exceeded');assert.ok(css<65000,'CSS budget exceeded');
+const files=(await walk('dist')).map(p=>p.split(sep).join('/'));const sizes=await Promise.all(files.map(async p=>[p,(await stat(p)).size]));const total=sizes.reduce((sum,[,n])=>sum+n,0);const js=sizes.filter(([p])=>p.endsWith('.mjs')).reduce((sum,[,n])=>sum+n,0);const css=sizes.filter(([p])=>p.endsWith('.css')).reduce((sum,[,n])=>sum+n,0);console.log(`Build size: ${total} bytes / 1500000 bytes`);if(total>=1500000)console.table([...sizes].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([file,bytes])=>({file,bytes})));assert.ok(total<1500000,'Build size budget exceeded');assert.ok(js<100000,'JS budget exceeded');assert.ok(css<65000,'CSS budget exceeded');
 const html=await readFile('dist/index.html','utf8');for(const needle of ['<html lang="en"','<title>','name="description"','rel="canonical"','og:image','application/ld+json','id="main"','Skip to content'])assert.ok(html.includes(needle),needle);assert.equal((html.match(/<h1>/g)||[]).length,1);assert.equal(projects.length,7);for(const p of projects)assert.ok(files.includes('dist/assets/'+p.image));assert.ok(files.includes('dist/assets/resume.pdf'));
 for(const p of files.filter(p=>/\.(mjs|css|html|json|txt|xml)$/.test(p))){const s=await readFile(p,'utf8');assert.ok(!/green[ _-]*corridor/i.test(s),'Excluded content found');assert.ok(!/gsk_[A-Za-z0-9]{20,}/.test(s),'Possible credential found');}
 function luminance(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);}

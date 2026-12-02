@@ -1,27 +1,74 @@
 <!doctype html>
-<html lang="en" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Akshat Aswal | Software Engineer</title>
-    <meta name="description" content="Portfolio of Akshat Aswal, a Software Engineer building Full-Stack Applications, Cloud Solutions, and AI-Powered Products." />
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://github.com/akshat3021" />
-    <meta property="og:title" content="Akshat Aswal | Software Engineer" />
-    <meta property="og:description" content="Portfolio of Akshat Aswal, building end-to-end full-stack applications, cloud solutions, and AI-powered products." />
-    <meta property="og:image" content="/favicon.svg" />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="Akshat Aswal | Software Engineer" />
-    <meta property="twitter:description" content="Portfolio of Akshat Aswal, building end-to-end full-stack applications, cloud solutions, and AI-powered products." />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshat Aswal — Software Developer / Engineering Lab</title>
+<meta name="description" content="Explore Akshat Aswal's software engineering projects, system architecture and interactive engineering experiments.">
+<meta name="theme-color" content="#0b0a12">
+<meta property="og:title" content="Akshat Aswal — Engineering Lab">
+<meta property="og:description" content="Software developer. Explore systems, algorithms and intelligent applications.">
+<meta property="og:url" content="https://akshat3021.github.io/"><meta property="og:type" content="website">
+<meta property="og:image" content="https://akshat3021.github.io/assets/social.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://akshat3021.github.io/"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/styles.css"><script type="module" src="src/app.mjs"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Akshat Aswal","url":"https://akshat3021.github.io/","jobTitle":"Software Developer","sameAs":["https://github.com/akshat3021","https://linkedin.com/in/akshat-aswal-3021m"]}</script>
+</head>
+<body>
+<canvas id="ambient-canvas" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Akshat Aswal home">A<span>·</span>A<span class="brand-dot">/</span><small>ENGINEERING<br>PORTFOLIO</small></a>
+  <nav id="nav" aria-label="Main navigation"><a href="#work">Systems</a><a href="#lab">Experiments</a><a href="#capabilities">Capabilities</a><a href="#about">About</a></nav>
+  <div class="header-tools"><button class="icon-button" id="ambient-toggle" aria-label="Pause portfolio animations" aria-pressed="false">Ⅱ</button><button class="icon-button" id="theme" aria-label="Switch to light theme">◐</button><button class="icon-button search-trigger" id="search-open" aria-label="Search portfolio">⌘ K</button><button id="mode-toggle" class="icon-button mode-switch" aria-pressed="false" aria-label="Switch to recruiter mode">◎</button><a class="header-resume" aria-label="Open résumé in a new tab" href="assets/resume.pdf" target="_blank" rel="noopener">CV ↗</a><button id="menu" class="icon-button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation menu">☰</button></div>
+</header>
+<div id="control-tooltip" class="control-tooltip" aria-hidden="true" data-visible="false"></div>
+<main id="main">
+<section id="recruiter" class="shell section" hidden aria-labelledby="recruiter-heading"><div class="section-heading"><div><p class="eyebrow">QUICK PROFILE / RECRUITER MODE</p><h2 id="recruiter-heading">Akshat Aswal</h2></div><p>Software Developer · Full-Stack &amp; AI Applications</p></div><div id="recruiter-content"></div></section><section class="hero shell" id="top">
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <p class="eyebrow">AKSHAT ASWAL <span class="subtle">— SOFTWARE DEVELOPER</span></p>
+      <h1>Ideas into<br><em>systems<span>.</span></em></h1>
+      <p class="hero-desc">I engineer the things behind the interface: algorithms, concurrent applications, data and intelligent software.</p>
+      <div class="actions"><a class="button primary" href="#work">Explore my work <span>↗</span></a><a class="button outline" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé ↗</a><button class="button outline" id="quick-view">Quick profile ↗</button></div>
+      <div class="hero-proof"><a href="#work"><strong>07</strong><span>PUBLIC PROJECTS</span></a><a href="#lab"><strong>03</strong><span>LIVE EXPERIMENTS</span></a></div>
+    </div>
+    <div class="hero-instrument">
+      <div class="instrument-top mono"><span>001 — THE SYSTEM FORM</span><span>GENERATIVE / INTERACTIVE <i class="status-dot"></i></span></div>
+      <div class="sculpture"><canvas id="system-form" aria-hidden="true"></canvas><div class="art-label mono"><span>FORM <b id="form-number">01</b> / 05</span><span id="form-name">CONSTRAINTS</span></div><button id="motion-toggle" class="motion-control" aria-pressed="false" aria-label="Pause portfolio animations">Ⅱ</button></div>
+      <div class="radar" id="radar" aria-label="Select an engineering capability"></div>
+      <div class="instrument-bottom"><div><p class="mono subtle">SELECTED CAPABILITY</p><strong id="radar-title">Algorithms</strong><p id="radar-description">Constraint solving and scheduling</p></div><a id="radar-link" class="text-link" href="#work">See evidence ↗</a></div>
+    </div>
+  </div>
+  <div class="hero-footer mono"><span>DEHRADUN, INDIA</span><span>DESIGN / IMPLEMENT / TEST / DEPLOY</span><a href="#work">SCROLL TO EXPLORE ↓</a></div>
+</section>
+<section class="ticker" aria-label="Core engineering areas"><div class="shell ticker-inner"><span>01 <b>ALGORITHMS</b></span><span>02 <b>BACKEND</b></span><span>03 <b>DATA</b></span><span>04 <b>AI</b></span><span>05 <b>FULL STACK</b></span></div></section>
+<section id="work" class="section shell">
+  <div class="section-heading"><div><p class="eyebrow"><span>01</span> / SYSTEM INDEX</p><h2>The work.<br><em>The thinking.</em></h2></div><p>Seven projects. Each one is a different engineering problem. Select a system to inspect the decisions behind it, not just the interface.</p></div>
+  <div id="filters" class="filters" aria-label="Filter projects"></div>
+  <div class="workbench"><div class="system-index"><div class="panel-label mono"><span>PROJECT DIRECTORY</span><span id="project-count"></span></div><div id="project-list"></div></div><article id="project-detail" class="system-detail" aria-live="polite"></article></div>
+</section>
+<section id="lab" class="section lab-section"><div class="shell">
+  <div class="section-heading"><div><p class="eyebrow"><span>02</span> / EXPERIMENTAL LAB</p><h2>Code you<br><em>can touch.</em></h2></div><p>Try the underlying concepts yourself. These small, local models are inspired by my applications — no backend account or network required.</p></div>
+  <div class="lab-frame"><div class="panel-label mono"><span>LOCAL SANDBOX / NO EXTERNAL REQUESTS</span><span><i class="status-dot"></i> READY</span></div><div id="lab-tabs" class="lab-tabs" role="group" aria-label="Choose an experiment"><button data-lab="seating" aria-pressed="true"><span>01 /</span> Constraint solver</button><button data-lab="booking" aria-pressed="false"><span>02 /</span> Race condition</button><button data-lab="forecast" aria-pressed="false"><span>03 /</span> Forecast error</button></div><div id="lab-content"></div></div>
+</div></section>
+<section id="capabilities" class="section shell">
+  <div class="section-heading"><div><p class="eyebrow"><span>03</span> / CAPABILITY MATRIX</p><h2>More than<br><em>a tech stack.</em></h2></div><p>Every capability links back to a system that uses it. No arbitrary proficiency bars.</p></div>
+  <div id="matrix" class="matrix"></div><div id="skills" class="skills-strip"></div>
+</section>
+<section id="about" class="section about-section"><div class="shell about-layout">
+  <div class="portrait-wrap"><img src="assets/portrait.webp" width="648" height="680" loading="lazy" alt="Stylized portrait of Akshat Aswal"><div class="portrait-caption mono">FIG 02 / THE DEVELOPER <span>AS / 01</span></div></div>
+  <div><p class="eyebrow"><span>04</span> / HUMAN BEHIND THE SYSTEMS</p><h2>Curiosity.<br><em>Then code.</em></h2><p class="about-intro">I'm Akshat, a software developer studying Computer Science & Engineering at Graphic Era Hill University. I enjoy understanding what happens beneath the interface: how systems coordinate, how data moves and how the right algorithm changes the outcome.</p><div class="timeline"><article><span class="mono">JUL 2026</span><div><h3>Web Development Intern</h3><p>InAmigos Foundation</p><p>Built an NGO awareness webpage and conducted a UX and technical audit of the existing website, documenting issues and improvements.</p></div></article><article><span class="mono">2024–2028*</span><div><h3>B.Tech · Computer Science & Engineering</h3><p>Graphic Era Hill University, Dehradun</p><p>Algorithms, operating systems, databases, networks and software engineering. <small>*Expected graduation.</small></p></div></article></div><div class="actions"><a class="button outline" href="https://github.com/akshat3021" target="_blank" rel="noopener">GitHub ↗</a><a class="button outline" href="https://leetcode.com/akshat3021" target="_blank" rel="noopener">LeetCode ↗</a><a class="button outline" href="assets/resume.pdf" download>Download CV ↓</a></div></div>
+</div></section>
+<section id="activity" class="section shell signature-section"><div class="section-heading"><div><p class="eyebrow"><span>05</span> / PUBLIC DEVELOPMENT</p><h2>Work in <em>motion.</em></h2></div><p>Repository metadata retrieved directly from GitHub for the listed public projects only. No fabricated contribution counts.</p></div><div class="activity-bar"><button class="button primary" id="activity-load">Load public activity ↗</button><p id="activity-status" role="status">Not loaded. Requests are made only when you choose to load.</p></div><div id="activity-results" class="activity-grid"></div></section><section id="contact" class="section shell contact-layout"><div><p class="eyebrow"><span>06</span> / MAKE CONTACT</p><h2>Let's build<br><em>something.</em></h2><p>Open to software engineering internships, full-stack and backend opportunities, and interesting technical collaborations.</p><a class="email-link" href="mailto:akshataswal84@gmail.com">akshataswal84@gmail.com ↗</a><div class="socials"><a href="https://github.com/akshat3021" target="_blank" rel="noopener">GitHub ↗</a><a href="https://linkedin.com/in/akshat-aswal-3021m" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://leetcode.com/akshat3021" target="_blank" rel="noopener">LeetCode ↗</a></div></div>
+<form id="contact-form" class="contact-form"><label for="name">01 / Your name</label><input id="name" name="name" required maxlength="100" autocomplete="name" placeholder="Name"><label for="email">02 / Email</label><input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"><label for="message">03 / Message</label><textarea id="message" name="message" rows="4" required maxlength="3000" placeholder="Tell me what you're building..."></textarea><p class="form-note">Submitting sends your details to Formspree for email delivery. See its <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>. No tracking scripts are included here.</p><button class="button primary" type="submit">Send message <span>↗</span></button><p id="form-status" role="status"></p></form></section>
+</main>
+<footer class="shell footer mono"><span>© <span id="year">2026</span> AKSHAT ASWAL</span><span class="footer-tools"><button id="terminal-open" class="text-link">Terminal / &gt;_</button><button id="assistant-open" class="text-link">Ask AI ↗</button></span><a href="#top">BACK TO TOP ↑</a></footer>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-header"><h2 id="search-title">Ask the portfolio</h2><button class="icon-button" id="search-close" aria-label="Close search">×</button></div><p>Search project evidence, skills, experience and contact information. Local keyword search — not a generative AI chatbot.</p><label class="sr-only" for="search-query">Search query</label><input id="search-query" type="search" placeholder="Try “concurrency” or “backend”" autocomplete="off"><div id="search-results" aria-live="polite"></div><p class="mono subtle">ESC TO CLOSE / ⌘ OR CTRL + K TO OPEN</p></dialog>
+<button id="assistant-float" class="assistant-float" aria-label="Open portfolio assistant"><span aria-hidden="true">✳</span> Ask portfolio</button><div id="reading-progress" aria-hidden="true"></div>
+<dialog id="assistant-dialog" aria-labelledby="assistant-title"><div class="dialog-header"><h2 id="assistant-title">Ask the portfolio</h2><button class="icon-button" data-close-dialog="assistant-dialog" aria-label="Close assistant">×</button></div><p id="assistant-mode" class="mono subtle">EVIDENCE MODE / AI OPTIONAL</p><p class="form-note">Answers use public portfolio evidence. If an AI endpoint is configured, submitted questions may be sent to Groq. Do not include private information.</p><div class="assistant-prompts" id="assistant-prompts"><button type="button">Which projects demonstrate concurrency?</button><button type="button">Explain Aegis Intelligence.</button><button type="button">What are your strengths?</button></div><div id="assistant-log" role="log" aria-live="polite" aria-label="Conversation"></div><form id="assistant-form"><label for="assistant-question" class="sr-only">Question about the portfolio</label><input id="assistant-question" maxlength="500" placeholder="Ask about a project or skill…" required><button class="button primary" type="submit">Send</button></form><button id="assistant-clear" class="text-link">Clear conversation</button></dialog>
+<dialog id="terminal-dialog" aria-labelledby="terminal-title"><div class="dialog-header"><h2 id="terminal-title">Systems shell</h2><button class="icon-button" data-close-dialog="terminal-dialog" aria-label="Close terminal">×</button></div><p>Local navigation shell. No system command execution.</p><div id="terminal-log" role="log" aria-live="polite">Living Systems / v6 — type help to explore.</div><form id="terminal-form"><label for="terminal-input" class="mono">visitor:~$</label><input id="terminal-input" autocomplete="off" spellcheck="false" maxlength="100" placeholder="help"><button type="submit" class="button outline">Run</button></form></dialog>
+<dialog id="zoom-dialog" aria-labelledby="zoom-title"><div class="dialog-header"><h2 id="zoom-title">Project artwork</h2><button class="icon-button" data-close-dialog="zoom-dialog" aria-label="Close image">×</button></div><img id="zoom-image" alt=""/><p class="form-note">Product presentation artwork based on project interfaces.</p></dialog>
+<noscript><p class="noscript">JavaScript is required for the interactive project index and experiments. You can still download the résumé or contact me using the links above.</p></noscript>
+</body>
 </html>

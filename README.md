@@ -1,6 +1,6 @@
 # Living Systems V6 — Signature Edition
 
-An interactive engineering portfolio for Akshat Aswal. Native HTML, CSS, JavaScript modules, Canvas and SVG; no external npm dependencies. Built from V5 with its seven public projects, updated résumé, project artwork, sculpture, animated background, search and three engineering experiments retained.
+An interactive engineering portfolio for Akshat Aswal. Native HTML, CSS, JavaScript modules, Canvas and SVG; no external npm dependencies. Built from V5 with its seven public projects, updated résumé, project artwork, sculpture, animated background, search and three engineering experiments retained
 
 ## Start locally (Node.js 20+)
 

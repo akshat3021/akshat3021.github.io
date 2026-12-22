@@ -41,7 +41,7 @@ export function searchPortfolio(query) {
   const terms=tokens.filter(t=>!stop.has(t));
   const records=[
     ...projects.map(p=>({title:p.name,text:p.summary+' '+p.approach,keywords:[p.name,p.type,...p.stack,...p.capabilities,...p.evidence,...(p.id==='medislot'?['concurrency','race condition','multithreading']:[])].join(' '),target:'#project-'+p.id})),
-    {title:'Résumé',text:'Download the updated résumé.',keywords:'resume cv download qualifications',target:'assets/resume.pdf'},
+    {title:'Résumé',text:'Download the updated résumé.',keywords:'resume cv download qualifications',target:'assets/resume.pdf?v=20261222'},
     {title:'Experience',text:'Web Development Intern, InAmigos Foundation — July 2026. Built an awareness webpage and conducted a UX and technical audit.',keywords:'internship work experience ngo foundation',target:'#about'},
     {title:'Technical capabilities',text:skills.map(s=>s.join(': ')).join(' | '),keywords:'skills technology programming languages technical',target:'#capabilities'},
     {title:'Education',text:'B.Tech Computer Science & Engineering, Graphic Era Hill University, 2024–2028 (expected).',keywords:'college university degree education student',target:'#about'},

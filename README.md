@@ -1,6 +1,6 @@
 # Living Systems V6 — Signature Edition
 
-An interactive engineering portfolio for Akshat Aswal. Native HTML, CSS, JavaScript modules, Canvas and SVG; no external npm dependencies. Built from V5 with its seven public projects, updated résumé, project artwork, sculpture, animated background, search and three engineering experiments retained
+An interactive engineering portfolio for Akshat Aswal. Native HTML, CSS, JavaScript modules, Canvas and SVG; no external npm dependencies. Updated V6.1 with eleven public projects, including TaskForge, AtlasDB, GateFlow and LedgerCore. Existing résumé, project artwork, sculpture, animated background, search and three engineering experiments retained.
 
 ## Start locally (Node.js 20+)
 
@@ -12,11 +12,11 @@ Open http://localhost:5173. No npm install required. `npm run check` runs automa
 
 ## V6 features
 
-- Seven project-specific accent palettes, atmospheric background tint and artwork reveals; artwork opens in a native modal.
+- Eleven project-specific accent palettes, atmospheric background tint and artwork reveals; artwork opens in a native modal.
 - Interactive architecture explorer: inspect each of four components and execute an illustrative local trace with a success or failure scenario. These simulations do not call or mutate actual project backends.
 - Recruiter mode: compact profile, skills, experience, education, all public projects and direct résumé/contact links. Motion pauses on entry; previous pause preference is restored on exit.
 - Evidence-based conversational assistant, with local retrieval fallback and an optional server-side Groq integration. Answers link to curated public evidence. The generative model can still make errors; references are supporting records, not proof that every generated claim is correct.
-- Public GitHub activity: user-initiated requests for the seven listed repositories only. Public status and repository identity must match before display. Shows primary language, stars and last push time; caches successful/partial results in memory for five minutes. No token, private repo enumeration or fabricated counts. GitHub may rate-limit requests or a repository may be unavailable.
+- Public GitHub activity: user-initiated requests for the eleven listed repositories only. Public status and repository identity must match before display. Shows primary language, stars and last push time; caches successful/partial results in memory for five minutes. No token, private repo enumeration or fabricated counts. GitHub may rate-limit requests or a repository may be unavailable.
 - Optional command terminal, command history and autocomplete, artwork zoom, keyboard navigation, progress indicator and scroll-reactive typography. Native pointer cursor remains accessible.
 - Existing light/dark themes and global pause; reduced-motion preference respected by ambient motion, sculpture and added effects.
 

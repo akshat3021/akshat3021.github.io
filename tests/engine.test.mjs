@@ -22,8 +22,8 @@ test('perfect forecast',()=>assert.deepEqual(forecastMetrics([1,2],[1,2]),{error
 test('known errors',()=>{const r=forecastMetrics([10,10],[8,14]);assert.equal(r.mae,3);assert.equal(r.rmse,Math.sqrt(10));});
 test('invalid data',()=>{assert.throws(()=>forecastMetrics([],[]));assert.throws(()=>forecastMetrics([1],[1,2]));assert.throws(()=>forecastMetrics([NaN],[2]));});
 test('sample forecasts have eight intervals',()=>assert.equal(forecastMetrics(sampleActual,sampleForecast).errors.length,8));
-test('project IDs unique and image assets present',()=>{assert.equal(new Set(projects.map(p=>p.id)).size,projects.length);for(const p of projects){assert.match(p.live,/^https:\/\//);if(p.image)assert.ok(existsSync(new URL('../assets/'+p.image,import.meta.url)));}});
-test('capability filters are nonempty and correct',()=>{for(const c of capabilities){const list=filterProjects(c.name);assert.ok(list.length);assert.ok(list.every(p=>p.capabilities.includes(c.name)));}assert.equal(filterProjects().length,7);});
+test('project IDs unique and image assets present',()=>{assert.equal(new Set(projects.map(p=>p.id)).size,projects.length);for(const p of projects){assert.ok(p.live||p.repo);if(p.live)assert.match(p.live,/^https:\/\//);if(p.repo)assert.match(p.repo,/^https:\/\/github\.com\//);if(p.image)assert.ok(existsSync(new URL('../assets/'+p.image,import.meta.url)));}});
+test('capability filters are nonempty and correct',()=>{for(const c of capabilities){const list=filterProjects(c.name);assert.ok(list.length);assert.ok(list.every(p=>p.capabilities.includes(c.name)));}assert.equal(filterProjects().length,11);});
 test('search returns evidence for known terms',()=>{assert.equal(searchPortfolio('SmartSeat')[0].title,'SmartSeat');assert.ok(searchPortfolio('resume').some(r=>r.title==='Résumé'));assert.ok(searchPortfolio('concurrency').length);});
 test('search gracefully handles no match',()=>assert.deepEqual(searchPortfolio('zxqvplm'),[]));
 

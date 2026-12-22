@@ -12,7 +12,9 @@ with sync_playwright() as p:
     page.on("pageerror",lambda e:errors.append(str(e)))
     load(page)
     assert page.locator("h1").inner_text().startswith("Ideas into")
-    assert page.locator(".project-row").count()==7, errors
+    assert page.locator(".project-row").count()==11, errors
+    assert page.locator(".project-row").first.get_attribute("data-project")=="taskforge"
+    assert page.locator("#project-detail h3").inner_text()=="TaskForge"
     assert page.locator(".hero-meta").count()==0
     page.locator("#project-detail img").evaluate("img=>img.decode()")
     page.screenshot(path=str(OUT/"desktop.png"),full_page=True)
@@ -26,11 +28,14 @@ with sync_playwright() as p:
     page.locator("#radar-link").click()
     assert page.locator('[data-filter="Backend"]').get_attribute("aria-pressed")=="true"
     page.locator('[data-filter="All"]').click()
-    for project in ["medislot","aegis","winddesk","civicfix","cloudstorage","bookmyslot","smartseat"]:
+    for project in ["taskforge","atlasdb","gateflow","ledgercore","medislot","smartseat","winddesk","aegis","bookmyslot","civicfix","cloudstorage"]:
         page.locator(f'[data-project="{project}"]').click()
         assert page.locator("#project-detail h3").inner_text()
         assert page.locator("#project-detail .architecture-flow .arch-node").count()==4
         assert page.locator("#project-detail .button").count()>=1
+        if project in ["taskforge","atlasdb","gateflow","ledgercore"]:
+            assert page.locator("#project-detail a").filter(has_text="Source code").count()==1
+            assert page.locator("#project-detail a").filter(has_text="Open application").count()==0
         assert page.locator("#project-detail img").count()==1
         if page.locator("#project-detail img").count():
             assert page.locator("#project-detail img").evaluate("(img)=>img.complete && img.naturalWidth>0") or page.locator("#project-detail img").evaluate("(img)=>img.decode().then(()=>true)")
@@ -57,7 +62,7 @@ with sync_playwright() as p:
     assert page.locator("#search-dialog").is_visible()
     page.locator("#search-query").fill("concurrency")
     assert page.locator("#search-results").inner_text().find("Medislot")>=0
-    page.locator("#search-results a").first.click()
+    page.locator('#search-results a[href="#project-medislot"]').click()
     assert not page.locator("#search-dialog").is_visible()
     assert page.locator("#project-detail h3").inner_text()=="Medislot"
     page.locator("#theme").click()
@@ -102,4 +107,4 @@ with sync_playwright() as p:
     assert (DIST/"src/app.mjs").is_file()
     assert not (DIST/"package.json").exists()
     browser.close()
-    print("PASS: desktop/mobile navigation, 7 project views, radar/filter, 3 experiments, search, theme toggle, stubbed contact success/failure, assets, 5 viewport widths; no uncaught browser errors.")
+    print("PASS: desktop/mobile navigation, 11 project views, radar/filter, 3 experiments, search, theme toggle, stubbed contact success/failure, assets, 5 viewport widths; no uncaught browser errors.")

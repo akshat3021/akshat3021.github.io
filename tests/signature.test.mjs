@@ -16,3 +16,16 @@ test('AI provider outage falls back to evidence',async()=>assert.equal((await an
 function fakeRequest(body,headers={},method='POST'){const req=Object.assign(new EventEmitter(),{headers:{'content-type':'application/json',...headers},method,socket:{remoteAddress:'test'},async *[Symbol.asyncIterator](){yield body;}});let status,data;const res={writeHead(s){status=s;},end(d){data=d;}};return {req,res,result:()=>({status,data})};}
 test('API rejects disallowed origin, invalid input and non-POST',async()=>{const h=createAssistantHandler({origins:['https://example.test']});for(const [body,headers,method,status] of [['{}',{origin:'https://evil.test'},'POST',403],['{}',{},'GET',405],['{}',{},'POST',400],['x'.repeat(5000),{},'POST',413]]){const f=fakeRequest(body,headers,method);await h(f.req,f.res);assert.equal(f.result().status,status);}});
 test('API rate limits requests',async()=>{const h=createAssistantHandler({limit:1,answer:async()=>({mode:'evidence',answer:'test',sources:[]})});for(const status of [200,429]){const f=fakeRequest('{"question":"Medislot"}');await h(f.req,f.res);assert.equal(f.result().status,status);}});
+
+test('flagship projects lead all views and have grounded evidence',()=>{
+ const ids=['taskforge','atlasdb','gateflow','ledgercore'];
+ assert.deepEqual(projects.slice(0,4).map(p=>p.id),ids);
+ for(const id of ids){
+   const p=projects.find(p=>p.id===id);
+   assert.equal(p.live,undefined);
+   assert.equal(approvedRepo(p),'akshat3021/'+p.name);
+   assert.ok(retrieveEvidence(p.name).some(r=>r.id===id));
+ }
+ const sources=localAnswer('Summarize your strengths').sources;
+ for(const id of ids)assert.ok(sources.includes(id));
+});

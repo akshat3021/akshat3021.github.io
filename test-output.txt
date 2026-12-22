@@ -1,0 +1,251 @@
+
+> akshat-engineering-lab@6.1.0 check
+> npm test && npm run build && npm run audit
+
+
+> akshat-engineering-lab@6.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: balanced 16-seat solution
+ok 1 - balanced 16-seat solution
+  ---
+  duration_ms: 1.844974
+  type: 'test'
+  ...
+# Subtest: two-branch checkerboard
+ok 2 - two-branch checkerboard
+  ---
+  duration_ms: 0.220216
+  type: 'test'
+  ...
+# Subtest: empty layout
+ok 3 - empty layout
+  ---
+  duration_ms: 0.265673
+  type: 'test'
+  ...
+# Subtest: sparse layout
+ok 4 - sparse layout
+  ---
+  duration_ms: 0.181329
+  type: 'test'
+  ...
+# Subtest: impossible same branch
+ok 5 - impossible same branch
+  ---
+  duration_ms: 1.182101
+  type: 'test'
+  ...
+# Subtest: invalid capacity and negative counts rejected
+ok 6 - invalid capacity and negative counts rejected
+  ---
+  duration_ms: 0.544076
+  type: 'test'
+  ...
+# Subtest: custom dimensions
+ok 7 - custom dimensions
+  ---
+  duration_ms: 0.174068
+  type: 'test'
+  ...
+# Subtest: guarded reservation preserves invariant
+ok 8 - guarded reservation preserves invariant
+  ---
+  duration_ms: 0.338582
+  type: 'test'
+  ...
+# Subtest: reverse write order determines owner
+ok 9 - reverse write order determines owner
+  ---
+  duration_ms: 0.36456
+  type: 'test'
+  ...
+# Subtest: unguarded sequence violates invariant
+ok 10 - unguarded sequence violates invariant
+  ---
+  duration_ms: 0.460352
+  type: 'test'
+  ...
+# Subtest: perfect forecast
+ok 11 - perfect forecast
+  ---
+  duration_ms: 0.898722
+  type: 'test'
+  ...
+# Subtest: known errors
+ok 12 - known errors
+  ---
+  duration_ms: 0.183141
+  type: 'test'
+  ...
+# Subtest: invalid data
+ok 13 - invalid data
+  ---
+  duration_ms: 0.185425
+  type: 'test'
+  ...
+# Subtest: sample forecasts have eight intervals
+ok 14 - sample forecasts have eight intervals
+  ---
+  duration_ms: 0.139367
+  type: 'test'
+  ...
+# Subtest: project IDs unique and image assets present
+ok 15 - project IDs unique and image assets present
+  ---
+  duration_ms: 0.559019
+  type: 'test'
+  ...
+# Subtest: capability filters are nonempty and correct
+ok 16 - capability filters are nonempty and correct
+  ---
+  duration_ms: 0.213396
+  type: 'test'
+  ...
+# Subtest: search returns evidence for known terms
+ok 17 - search returns evidence for known terms
+  ---
+  duration_ms: 0.846063
+  type: 'test'
+  ...
+# Subtest: search gracefully handles no match
+ok 18 - search gracefully handles no match
+  ---
+  duration_ms: 0.183612
+  type: 'test'
+  ...
+# Subtest: all 969 valid-capacity branch count combinations
+ok 19 - all 969 valid-capacity branch count combinations
+  ---
+  duration_ms: 177.944533
+  type: 'test'
+  ...
+# Subtest: SmartSeat: success and failure trace
+ok 20 - SmartSeat: success and failure trace
+  ---
+  duration_ms: 1.994085
+  type: 'test'
+  ...
+# Subtest: Medislot: success and failure trace
+ok 21 - Medislot: success and failure trace
+  ---
+  duration_ms: 0.209911
+  type: 'test'
+  ...
+# Subtest: Aegis Intelligence: success and failure trace
+ok 22 - Aegis Intelligence: success and failure trace
+  ---
+  duration_ms: 0.234578
+  type: 'test'
+  ...
+# Subtest: WindDesk: success and failure trace
+ok 23 - WindDesk: success and failure trace
+  ---
+  duration_ms: 0.225023
+  type: 'test'
+  ...
+# Subtest: CivicFix: success and failure trace
+ok 24 - CivicFix: success and failure trace
+  ---
+  duration_ms: 0.285123
+  type: 'test'
+  ...
+# Subtest: Cloud File Storage: success and failure trace
+ok 25 - Cloud File Storage: success and failure trace
+  ---
+  duration_ms: 0.163582
+  type: 'test'
+  ...
+# Subtest: BookMySlot: success and failure trace
+ok 26 - BookMySlot: success and failure trace
+  ---
+  duration_ms: 0.261237
+  type: 'test'
+  ...
+# Subtest: invalid flow rejected
+ok 27 - invalid flow rejected
+  ---
+  duration_ms: 0.355427
+  type: 'test'
+  ...
+# Subtest: grounded retrieval and follow-up
+ok 28 - grounded retrieval and follow-up
+  ---
+  duration_ms: 2.998973
+  type: 'test'
+  ...
+# Subtest: public repository allowlist rejects unrelated hosts
+ok 29 - public repository allowlist rejects unrelated hosts
+  ---
+  duration_ms: 0.896829
+  type: 'test'
+  ...
+# Subtest: GitHub metadata comes from public response
+ok 30 - GitHub metadata comes from public response
+  ---
+  duration_ms: 0.71545
+  type: 'test'
+  ...
+# Subtest: private, mismatched and unavailable repos rejected
+ok 31 - private, mismatched and unavailable repos rejected
+  ---
+  duration_ms: 0.471058
+  type: 'test'
+  ...
+# Subtest: no key means evidence mode
+ok 32 - no key means evidence mode
+  ---
+  duration_ms: 0.438439
+  type: 'test'
+  ...
+# Subtest: AI integration sends curated context and returns trusted source IDs
+ok 33 - AI integration sends curated context and returns trusted source IDs
+  ---
+  duration_ms: 0.603124
+  type: 'test'
+  ...
+# Subtest: AI provider outage falls back to evidence
+ok 34 - AI provider outage falls back to evidence
+  ---
+  duration_ms: 0.482184
+  type: 'test'
+  ...
+# Subtest: API rejects disallowed origin, invalid input and non-POST
+ok 35 - API rejects disallowed origin, invalid input and non-POST
+  ---
+  duration_ms: 0.850491
+  type: 'test'
+  ...
+# Subtest: API rate limits requests
+ok 36 - API rate limits requests
+  ---
+  duration_ms: 0.246796
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 285.532673
+
+> akshat-engineering-lab@6.1.0 build
+> node scripts/build.mjs
+
+Static production build created in dist/ (24 approved files).
+
+> akshat-engineering-lab@6.1.0 audit
+> node scripts/audit.mjs
+
+Build size: 1054891 bytes / 1500000 bytes
+dark body: 17.55:1
+dark secondary: 8.72:1
+dark primary button: 10.36:1
+light body: 15.27:1
+light secondary: 5.57:1
+light primary button: 7.36:1
+Static audit passed: 24 files; 1054891 bytes total; 64989 JS bytes; 37679 CSS bytes.
